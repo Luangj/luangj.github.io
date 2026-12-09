@@ -1,0 +1,15 @@
+# Site settings. Your personal details live in _data/profile.yml
+title: Luan Gjolena
+description: Financial Mathematics at QMUL. Markets, models and maths.
+url: https://luangj.github.io
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: /thoughts/:year/:month/:title/
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

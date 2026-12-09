@@ -1,0 +1,22 @@
+---
+layout: default
+title: Thoughts
+body_class: page-light
+---
+<section class="thoughts page">
+  <div class="section-head light">
+    <h1>Thoughts</h1>
+    <span class="mono">{{ site.posts | size }} {% if site.posts.size == 1 %}entry{% else %}entries{% endif %}</span>
+  </div>
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="mono date">{{ post.date | date: "%d/%m/%Y" }}</span>
+        <span class="title">{{ post.title }}</span>
+        <span class="arrow">↗</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,62 @@
+{% assign p = site.data.profile %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ p.name }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} · {% endif %}{{ p.name }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class }}">
+  <header class="nav">
+    <a class="nav-brand" href="{{ '/' | relative_url }}">{% include mark.svg %}<span>{{ p.name }}</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="{{ '/#summary' | relative_url }}">Summary</a>
+      <a href="{{ '/#projects' | relative_url }}">Projects</a>
+      <a href="{{ '/thoughts/' | relative_url }}">Thoughts</a>
+    </nav>
+    <div class="nav-right">
+      <a class="icon-link" href="{{ p.github }}" target="_blank" rel="noopener" aria-label="GitHub">{% include icon-github.svg %}</a>
+      <a class="icon-link" href="{{ p.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% include icon-linkedin.svg %}</a>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="nav-brand" href="{{ '/' | relative_url }}">{% include mark.svg %}<span>{{ p.name }}</span></a>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="{{ '/#summary' | relative_url }}">Summary</a>
+        <a href="{{ '/#projects' | relative_url }}">Projects</a>
+        <a href="{{ '/thoughts/' | relative_url }}">Thoughts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="{{ p.linkedin }}" target="_blank" rel="noopener">{% include icon-linkedin.svg %} LinkedIn</a>
+        <a href="{{ p.github }}" target="_blank" rel="noopener">{% include icon-github.svg %} GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        {% if p.email != "" %}<a class="big" href="mailto:{{ p.email }}">{{ p.email }}</a>{% else %}<a class="big" href="{{ p.linkedin }}" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>{% endif %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ site.time | date: "%Y" }} {{ p.name | upcase }}</span>
+      <span class="mono eq">u<sub>t</sub> = α∇²u</span>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/art.js' | relative_url }}" defer></script>
+</body>
+</html>

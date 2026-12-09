@@ -1,0 +1,76 @@
+# ─────────────────────────────────────────────────────────────
+#  YOUR DETAILS. Edit anything here and the site updates.
+# ─────────────────────────────────────────────────────────────
+
+name: Luan Gjolena
+initials: LG
+
+# Big headline in the hero (one line per item, shown in capitals)
+headline:
+  - Luan Gjolena
+  - Pricing risk
+  - with mathematics
+
+# Small mono labels under the headline
+hero_left: [Financial, Mathematics]
+hero_right_top: MSci · QMUL
+hero_right_link: Projects
+
+# Links. Leave email as "" to hide it.
+linkedin: https://www.linkedin.com/in/luan-gjolena/
+github: https://github.com/Luangj
+email: ""
+
+# ── Professional summary ──
+summary_title: Professional Summary
+summary: >-
+  I'm a Financial Mathematics student at Queen Mary University of London
+  (MSci, graduating 2028, predicted First). I'm interested in how markets
+  price risk: derivatives, volatility, and energy and commodities. I learn
+  by building small models to see how things work: option pricers,
+  stochastic processes, and the odd maths-driven side project.
+summary_aim: >-
+  Looking for sales & trading and quantitative trading opportunities.
+
+# Quick facts (label / value pairs)
+facts:
+  - label: Degree
+    value: MSci Financial Mathematics
+  - label: University
+    value: Queen Mary University of London
+  - label: Graduating
+    value: June 2028
+  - label: Interests
+    value: Derivatives · Volatility · Energy & Commodities
+
+# Experience / highlights. Newest first.
+experience:
+  - when: Nov 2026
+    title: Winner, NBS × QMUL DEFEND Hackathon
+    org: 1st of 7 teams
+    detail: >-
+      Nationwide fraud-detection challenge. I led the probability side
+      (break-even thresholds, combining fraud signals) and built the
+      team's presentation.
+  - when: Mentoring
+    title: ING Markets Mentor Programme
+    org: ING
+    detail: Mentored by an equity derivatives trader.
+  - when: Consulting
+    title: Consultant, 180 Degrees Consulting
+    org: QMUL branch
+    detail: >-
+      Go-to-market strategy for a social-impact marketplace; built a
+      pricing recommendation and presented it to the founders.
+  - when: Ongoing
+    title: Maths & finance content
+    org: YouTube · TikTok
+    detail: >-
+      Animated maths explainers (Manim) on PDEs, volatility and
+      quant finance.
+  - when: 2024 – 2028
+    title: MSci Financial Mathematics
+    org: Queen Mary University of London
+    detail: >-
+      Year 3: Random Processes, Partial Differential Equations,
+      Statistical Modelling II, Financial Mathematics I.
