@@ -1,0 +1,16 @@
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in site.posts limit: 5 %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <span class="post-date">{{ post.date | date: "%-d %b %Y" }}</span>
+      <span class="post-title">{{ post.title }}</span>
+      <span class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 140 }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% if site.posts.size > 5 %}<a class="more" href="{{ '/thoughts/' | relative_url }}">All thoughts →</a>{% endif %}
+{% else %}
+<p class="muted">Nothing here yet.</p>
+{% endif %}

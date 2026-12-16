@@ -1,0 +1,3 @@
+<div class="gallery">
+  {% for img in include.section.images %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endfor %}
+</div>

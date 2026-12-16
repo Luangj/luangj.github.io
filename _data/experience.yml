@@ -1,0 +1,33 @@
+items:
+  - when: Nov 2026
+    title: Winner, NBS × QMUL DEFEND Hackathon
+    org: 1st of 7 teams
+    detail: >-
+      Nationwide fraud-detection challenge. I led the probability side
+      (break-even thresholds, combining fraud signals) and built the team's
+      presentation.
+    show: true
+  - when: Mentoring
+    title: ING Markets Mentor Programme
+    org: ING
+    detail: Mentored by an equity derivatives trader.
+    show: true
+  - when: Consulting
+    title: Consultant, 180 Degrees Consulting
+    org: QMUL branch
+    detail: >-
+      Go-to-market strategy for a social-impact marketplace. Built a pricing
+      recommendation and presented it to the founders.
+    show: true
+  - when: Ongoing
+    title: Maths & finance content
+    org: YouTube · TikTok
+    detail: Animated maths explainers on PDEs, volatility and quant finance.
+    show: true
+  - when: 2024 – 2028
+    title: MSci Financial Mathematics
+    org: Queen Mary University of London
+    detail: >-
+      Year 3: Random Processes, Partial Differential Equations, Statistical
+      Modelling II, Financial Mathematics I.
+    show: true

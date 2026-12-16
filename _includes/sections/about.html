@@ -1,0 +1,9 @@
+{% assign p = site.data.profile %}
+<div class="about">
+  <p class="about-text">{{ p.about }}</p>
+  {% if p.facts.size > 0 %}
+  <dl class="facts">
+    {% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+</div>

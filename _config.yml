@@ -1,6 +1,6 @@
 # Site settings. Your personal details live in _data/profile.yml
 title: Luan Gjolena
-description: Financial Mathematics at QMUL. Markets, models and maths.
+description: Financial Mathematics at QMUL.
 url: https://luangj.github.io
 baseurl: ""
 

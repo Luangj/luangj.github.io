@@ -1,75 +1,66 @@
-# ─────────────────────────────────────────────────────────────
-#  PROJECTS. Add one by copying a block (from "- title" down).
-#
-#  art:  the generated picture on the tile. Pick one of
-#        spikes · payoff · meanrev · scatter · bars · heat · digits · stairs · surface
-#  size: normal · wide (2 columns) · full (whole row)
-#  link: leave as "" if there's nothing to link to yet
-# ─────────────────────────────────────────────────────────────
-
-- title: Self-Exciting
-  tag: Stochastic processes · Music
-  year: 2026
-  blurb: >-
-    Hawkes processes that write music. Fits intensity parameters by maximum
-    likelihood from real tracks, then generates new songs where every hit
-    raises the chance of the next.
-  link: https://github.com/Luangj/Self-exciting
-  art: spikes
-  size: full
-
-- title: Black-Scholes Pricers
-  tag: Derivatives
-  year: 2026
-  blurb: Option pricing in Python, with closed-form prices and Greeks.
-  link: https://github.com/Luangj/blackscholes-pricers
-  art: payoff
-  size: normal
-
-- title: Ornstein–Uhlenbeck
-  tag: ODEs · Mean reversion
-  year: 2026
-  blurb: Applying first-order linear ODEs to a mean-reverting process. Programme Level Assessment project.
-  link: https://github.com/Luangj/Ornstein-Uhlenbeck-Process
-  art: meanrev
-  size: normal
-
-- title: DEFEND Hackathon
-  tag: Fraud detection · 1st place
-  year: 2026
-  blurb: Probability model for when to flag a transaction, combining fraud signals against a break-even threshold.
-  link: ""
-  art: scatter
-  size: normal
-
-- title: UK Power Prices
-  tag: Energy markets
-  year: 2026
-  blurb: Looking at what drives UK wholesale electricity prices.
-  link: https://github.com/Luangj/Power_Project
-  art: bars
-  size: normal
-
-- title: The Heat Equation
-  tag: PDEs · Video explainer
-  year: 2026
-  blurb: A Manim-animated explainer on how heat diffuses, and why the same equation sits under option pricing.
-  link: ""
-  art: heat
-  size: wide
-
-- title: Arithmetic Speed Game
-  tag: Web app
-  year: 2026
-  blurb: Timed mental-maths drill with accounts, friends and leaderboards.
-  link: https://motionintern.netlify.app
-  art: digits
-  size: normal
-
-- title: Sticker Album Cost
-  tag: Probability · Coupon collector
-  year: 2026
-  blurb: How much does it really cost to finish a World Cup sticker album? The coupon collector problem, priced.
-  link: https://github.com/Luangj/sticker-album-cost-estimation
-  art: stairs
-  size: wide
+items:
+  - title: Self-Exciting
+    tag: Stochastic processes
+    year: 2026
+    description: >-
+      Hawkes processes that write music. Fits intensity parameters by maximum
+      likelihood from real tracks, then generates new songs where every hit
+      raises the chance of the next.
+    image: ""
+    link: https://github.com/Luangj/Self-exciting
+    show: true
+  - title: Black-Scholes Pricers
+    tag: Derivatives
+    year: 2026
+    description: Option pricing in Python, with closed-form prices and Greeks.
+    image: ""
+    link: https://github.com/Luangj/blackscholes-pricers
+    show: true
+  - title: Ornstein–Uhlenbeck Process
+    tag: Mean reversion
+    year: 2026
+    description: Applying first-order linear ODEs to a mean-reverting process.
+    image: ""
+    link: https://github.com/Luangj/Ornstein-Uhlenbeck-Process
+    show: true
+  - title: DEFEND Hackathon
+    tag: Fraud detection · 1st place
+    year: 2026
+    description: >-
+      A probability model for when to flag a transaction, combining fraud
+      signals against a break-even threshold.
+    image: ""
+    link: ""
+    show: true
+  - title: UK Power Prices
+    tag: Energy markets
+    year: 2026
+    description: Looking at what drives UK wholesale electricity prices.
+    image: ""
+    link: https://github.com/Luangj/Power_Project
+    show: true
+  - title: The Heat Equation
+    tag: Video explainer
+    year: 2026
+    description: >-
+      An animated explainer on how heat diffuses, and why the same equation
+      sits under option pricing.
+    image: ""
+    link: ""
+    show: true
+  - title: Arithmetic Speed Game
+    tag: Web app
+    year: 2026
+    description: Timed mental-maths drill with accounts, friends and leaderboards.
+    image: ""
+    link: https://motionintern.netlify.app
+    show: true
+  - title: Sticker Album Cost
+    tag: Probability
+    year: 2026
+    description: >-
+      How much does it really cost to finish a World Cup sticker album? The
+      coupon collector problem, priced.
+    image: ""
+    link: https://github.com/Luangj/sticker-album-cost-estimation
+    show: true

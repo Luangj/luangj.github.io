@@ -1,0 +1,117 @@
+# Pages CMS editor setup. Sign in at https://app.pagescms.org with GitHub and pick this repo.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: profile
+    label: My details
+    type: file
+    path: _data/profile.yml
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: label, label: Small line above your name, type: string }
+      - { name: tagline, label: Tagline under your name, type: text }
+      - { name: photo, label: Your photo (portrait works best), type: image }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: github, label: GitHub URL, type: string }
+      - { name: email, label: Email (leave blank to hide), type: string }
+      - { name: about, label: About me, type: text }
+      - name: facts
+        label: Quick facts (shown next to About)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+
+  - name: layout
+    label: Page sections (order & show/hide)
+    type: file
+    path: _data/layout.yml
+    fields:
+      - name: sections
+        label: Sections, top to bottom. Drag to reorder.
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - { value: about, label: About }
+                - { value: experience, label: Experience }
+                - { value: projects, label: Projects }
+                - { value: cars, label: Dream cars }
+                - { value: thoughts, label: Thoughts }
+                - { value: text, label: Free text }
+                - { value: gallery, label: Photo gallery }
+          - { name: title, label: Heading, type: string, required: true }
+          - { name: intro, label: Small text beside the heading (optional), type: string }
+          - { name: show, label: Show on site, type: boolean, default: true }
+          - { name: body, label: Text (only for Free text sections), type: rich-text }
+          - { name: images, label: Photos (only for Photo gallery sections), type: image, list: true }
+
+  - name: projects
+    label: Projects
+    type: file
+    path: _data/projects.yml
+    fields:
+      - name: items
+        label: Projects. Drag to reorder.
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: tag, label: Category, type: string }
+          - { name: year, label: Year, type: number }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Image (optional), type: image }
+          - { name: link, label: Link (optional), type: string }
+          - { name: show, label: Show on site, type: boolean, default: true }
+
+  - name: experience
+    label: Experience
+    type: file
+    path: _data/experience.yml
+    fields:
+      - name: items
+        label: Experience, newest first. Drag to reorder.
+        type: object
+        list: true
+        fields:
+          - { name: when, label: When, type: string }
+          - { name: title, label: Role / title, type: string, required: true }
+          - { name: org, label: Organisation, type: string }
+          - { name: detail, label: Details, type: text }
+          - { name: show, label: Show on site, type: boolean, default: true }
+
+  - name: cars
+    label: Dream cars
+    type: file
+    path: _data/cars.yml
+    fields:
+      - name: items
+        label: Cars. Drag to reorder.
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Car, type: string, required: true }
+          - { name: detail, label: Spec line, type: string }
+          - { name: note, label: Why I like it (optional), type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: show, label: Show on site, type: boolean, default: true }
+
+  - name: thoughts
+    label: Thoughts (blog posts)
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - { name: body, label: Post, type: rich-text }

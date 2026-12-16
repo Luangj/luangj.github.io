@@ -3,93 +3,37 @@ layout: default
 ---
 {% assign p = site.data.profile %}
 <section class="hero">
-  <div class="hero-panel">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-hud mono" aria-hidden="true">
-      <span class="hud-tl eq">u<sub>t</sub> = α ∇²u</span>
-      <span class="hud-tr" data-hud-time>t = 0.00</span>
-      <span class="hud-bl">51.5246° N, 0.0398° W</span>
-      <span class="hud-br">move cursor to add heat</span>
-    </div>
-    <div class="hero-content">
-      <h1>{% for line in p.headline %}<span>{{ line }}</span>{% endfor %}</h1>
-      <div class="hero-meta">
-        <div class="hero-left">{% for w in p.hero_left %}<span>{{ w }}</span>{% endfor %}</div>
-        <div class="hero-mark">{% include mark.svg %}</div>
-        <div class="hero-right mono">
-          <span>{{ p.hero_right_top }}</span>
-          <a href="#projects">→ {{ p.hero_right_link }}</a>
-        </div>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ p.label }}</p>
+      <h1>{{ p.name }}</h1>
+      <p class="tagline">{{ p.tagline }}</p>
+      <div class="hero-buttons">
+        {% if p.linkedin != "" %}<a class="btn btn-solid" href="{{ p.linkedin }}" target="_blank" rel="noopener">{% include icon-linkedin.svg %} Connect on LinkedIn</a>{% endif %}
+        {% if p.github != "" %}<a class="btn btn-line" href="{{ p.github }}" target="_blank" rel="noopener">{% include icon-github.svg %} GitHub</a>{% endif %}
       </div>
     </div>
-  </div>
-</section>
-
-<section class="summary" id="summary">
-  <div class="section-head">
-    <h2>{{ p.summary_title }}</h2>
-    <span class="mono muted">01</span>
-  </div>
-  <div class="summary-grid">
-    <div class="summary-main">
-      <p class="lead">{{ p.summary }}</p>
-      <p class="aim">{{ p.summary_aim }}</p>
-      <a class="btn" href="{{ p.linkedin }}" target="_blank" rel="noopener">{% include icon-linkedin.svg %}<span>Connect on LinkedIn</span><span class="arrow">↗</span></a>
+    <div class="hero-photo">
+      {% if p.photo != "" %}
+      <img src="{{ p.photo | relative_url }}" alt="Photo of {{ p.name }}">
+      {% else %}
+      {% assign parts = p.name | split: " " %}
+      <div class="photo-placeholder" aria-hidden="true">{% for w in parts %}{{ w | slice: 0 }}{% endfor %}</div>
+      {% endif %}
     </div>
-    <dl class="facts">
-      {% for f in p.facts %}<div><dt class="mono">{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
-    </dl>
-  </div>
-  <ol class="timeline">
-    {% for e in p.experience %}
-    <li>
-      <span class="mono when">{{ e.when }}</span>
-      <div class="what"><h3>{{ e.title }}</h3><span class="org">{{ e.org }}</span></div>
-      <p>{{ e.detail }}</p>
-    </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section class="projects" id="projects">
-  <div class="section-head">
-    <h2>Projects</h2>
-    <span class="mono muted">02 · {{ site.data.projects | size }} entries</span>
-  </div>
-  <div class="grid">
-    {% for pr in site.data.projects %}
-    {% if pr.link != "" %}<a class="tile tile-{{ pr.size | default: 'normal' }}" href="{{ pr.link }}" target="_blank" rel="noopener">{% else %}<div class="tile tile-{{ pr.size | default: 'normal' }}">{% endif %}
-      <canvas class="art" data-art="{{ pr.art }}" data-seed="{{ forloop.index }}" aria-hidden="true"></canvas>
-      <span class="tile-year mono">{{ pr.year }}</span>
-      <div class="tile-text">
-        <h3>{{ pr.title }}</h3>
-        <span class="tile-tag">{{ pr.tag }}</span>
-        <p class="tile-blurb">{{ pr.blurb }}</p>
-      </div>
-      {% if pr.link != "" %}<span class="tile-arrow">↗</span>{% endif %}
-    {% if pr.link != "" %}</a>{% else %}</div>{% endif %}
-    {% endfor %}
   </div>
 </section>
 
-<section class="thoughts" id="thoughts">
-  <div class="section-head light">
-    <h2>Thoughts</h2>
-    <a class="underline" href="{{ '/thoughts/' | relative_url }}">All thoughts ↗</a>
-  </div>
-  {% if site.posts.size > 0 %}
-  {% for post in site.posts limit: 3 %}
-  <article class="post-card">
-    <div class="post-card-text">
-      <span class="mono date">{{ post.date | date: "%d/%m/%Y" }}</span>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
-      <a class="underline small" href="{{ post.url | relative_url }}">Read more ↗</a>
+{% for s in site.data.layout.sections %}
+{% unless s.show == false %}
+<section class="section section-{{ s.type }}" id="{{ s.title | slugify }}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ s.title }}</h2>
+      {% if s.intro and s.intro != "" %}<p class="section-intro">{{ s.intro }}</p>{% endif %}
     </div>
-    <a class="post-card-art" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="{{ post.art | default: 'surface' }}" data-seed="{{ forloop.index | plus: 20 }}"></canvas></a>
-  </article>
-  {% endfor %}
-  {% else %}
-  <p class="empty">First thought coming soon.</p>
-  {% endif %}
+    {% include sections/{{ s.type }}.html section=s %}
+  </div>
 </section>
+{% endunless %}
+{% endfor %}

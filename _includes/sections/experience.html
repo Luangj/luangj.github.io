@@ -1,0 +1,12 @@
+<ol class="timeline">
+  {% for e in site.data.experience.items %}{% unless e.show == false %}
+  <li>
+    <span class="when">{{ e.when }}</span>
+    <div>
+      <h3>{{ e.title }}</h3>
+      {% if e.org and e.org != "" %}<p class="org">{{ e.org }}</p>{% endif %}
+      {% if e.detail and e.detail != "" %}<p class="detail">{{ e.detail }}</p>{% endif %}
+    </div>
+  </li>
+  {% endunless %}{% endfor %}
+</ol>

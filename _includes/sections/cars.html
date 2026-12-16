@@ -1,0 +1,16 @@
+<div class="cars">
+  {% for car in site.data.cars.items %}{% unless car.show == false %}
+  <figure class="car">
+    {% if car.image and car.image != "" %}
+    <img src="{{ car.image | relative_url }}" alt="{{ car.name }}" loading="lazy">
+    {% else %}
+    <div class="car-placeholder">{% include car.svg %}</div>
+    {% endif %}
+    <figcaption>
+      <h3>{{ car.name }}</h3>
+      {% if car.detail and car.detail != "" %}<p class="car-detail">{{ car.detail }}</p>{% endif %}
+      {% if car.note and car.note != "" %}<p class="car-note">{{ car.note }}</p>{% endif %}
+    </figcaption>
+  </figure>
+  {% endunless %}{% endfor %}
+</div>

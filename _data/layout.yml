@@ -1,0 +1,17 @@
+sections:
+  - type: about
+    title: About
+    show: true
+  - type: experience
+    title: Experience
+    show: true
+  - type: projects
+    title: Projects
+    show: true
+  - type: cars
+    title: Dream Cars
+    intro: Just for fun.
+    show: true
+  - type: thoughts
+    title: Thoughts
+    show: true
